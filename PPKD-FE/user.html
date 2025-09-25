@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg mt-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Data User</h3>
+                    </div>
+                    <div class="card-body">
+                        <div align="right" class="mb-3">
+                            <!-- Button trigger modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#exampleModal">
+                                <i class="bi bi-plus"></i>
+                                Tambah User
+                            </button>
+                        </div>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr class="text-center">
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTable" class="text-center"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal create -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Tambah User</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="name">Name</label>
+                        <input type="text" name="name" id="name" class="form-control" placeholder="Masukan nama"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" class="form-control" placeholder="Masukan email"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password">Password</label>
+                        <input type="password" name="password" id="password" class="form-control"
+                            placeholder="Masukan password" required>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="save" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal edit -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="editModalLabel">Edit User</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="name">Name</label>
+                        <input type="text" name="name" id="edit_name" class="form-control" placeholder="Masukan nama"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="edit_email" class="form-control"
+                            placeholder="Masukan email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password">Password</label>
+                        <input type="password" name="password" id="edit_password" class="form-control"
+                            placeholder="Masukan password" required>
+                        <input type="hidden" name="" id="id_user">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="update" class="btn btn-primary">Update changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+    <script>
+        const endpoint = "http://127.0.0.1:8000/api/user/";
+
+        function resetForm() {
+            document.getElementById('name').value = "";
+            document.getElementById('email').value = "";
+            document.getElementById('password').value = "";
+        }
+        async function getUser(params) {
+            // fetch(), axios();
+            try {
+                const response = await fetch(endpoint);
+                const datas = await response.json();
+
+                let tbody = document.querySelector('#userTable');
+                tbody.innerHTML = "";
+
+                //untuk lopping
+                datas.data.forEach(function (user, index) {
+                    let row = `<tr>
+                                <td>${index + 1}</td>
+                                <td>${user.name}</td>
+                                <td>${user.email}</td>
+                                <td>
+                                    <button class="btn btn-success btn-sm" onclick="openEditModal(${user.id})">Edit</button>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteUser(${user.id})">Delete</button>
+                                    </td>
+                            </tr>`;
+                    tbody.innerHTML += row;
+                }); // sama seperti yang dibawah asumsinya
+                // forEach($datas as $index => $data)
+            } catch (error) {
+                alert('Fetch Failed');
+                console.log('error fetch data', error);
+            }
+        };
+
+        // click
+        document.getElementById('save').addEventListener('click', async function () {
+            try {
+
+                // ini payload
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password
+                    })
+                });
+                const hasil = response.json();
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: hasil.message,
+                        timer: 2000,
+                        showConfirmButton: false,
+                    });
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
+                    modal.hide();
+                    resetForm();
+                    getUser();
+
+                }
+            } catch (error) {
+                console.log("error", error);
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!!',
+                    text: 'Terjadi kesalahan',
+                });
+            }
+        })
+
+        async function openEditModal(id) {
+            try {
+                const response = await fetch(`${endpoint}${id}`);
+                const edit = await response.json();
+
+                document.getElementById('id_user').value = edit.data.id;
+                document.getElementById('edit_name').value = edit.data.name;
+                document.getElementById('edit_email').value = edit.data.email;
+                document.getElementById('edit_password').value = "";
+                new bootstrap.Modal(document.getElementById('editModal')).show();
+            } catch (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: error.message,
+                });
+            }
+        }
+
+        document.getElementById('update').addEventListener('click', async function () {
+            try {
+
+                // ini payload
+                const id = document.getElementById('id_user').value;
+                const name = document.getElementById('edit_name').value;
+                const email = document.getElementById('edit_email').value;
+                const password = document.getElementById('edit_password').value;
+
+                const response = await fetch(`${endpoint}${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password
+                    })
+                });
+                const hasil = response.json();
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: hasil.message,
+                        timer: 2000,
+                        showConfirmButton: false,
+                    });
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+                    modal.hide();
+                    getUser();
+
+                }
+            } catch (error) {
+                console.log("error", error);
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!!',
+                    text: 'Terjadi kesalahan',
+                });
+            }
+        })
+
+        async function deleteUser(id) {
+            confirm = await Swal.fire({
+                title: 'Yakin akan menghapus data ini?',
+                text: 'Data yang sudah dihapus tidak bisa di kembalikan',
+                error: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            });
+
+            if (!confirm.isConfirmed) return;
+
+            try {
+                const response = await fetch(`${endpoint}${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const hasil = await response.json();
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Terhapus!',
+                        text: hasil.message
+                    });
+                    getUser();
+                }
+            } catch (error) {
+                console.log('error', error);
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Opssss...!',
+                    text: error.message
+                });
+            }
+        }
+
+        getUser();
+    </script>
+</body>
+
+</html>

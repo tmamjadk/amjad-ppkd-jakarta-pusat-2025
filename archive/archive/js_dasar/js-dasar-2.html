@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <form action="" method="post" onsubmit="return false">
+      <label for="">Nilai 1 :</label><br />
+      <input type="number" id="nilai1" /><br />
+      <label for="">Nilai 2 :</label><br />
+      <input type="number" id="nilai2" /><br />
+      <br />
+      <select id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+      </select>
+      <button type="submit" onclick="hitung()">Calculate</button>
+      <!-- <button type="submit" onclick="kurang()">-</button>
+        <button type="submit" onclick="kali()">*</button>
+        <button type="submit" onclick="bagi()">/</button> -->
+      <button type="reset" onclick="resetForm()">&#x1F504;</button>
+    </form>
+
+    <p id="hasil"></p>
+    <script>
+      function hitung() {
+        let nilai1 = parseFloat(document.querySelector("#nilai1").value);
+        let nilai2 = parseFloat(document.querySelector("#nilai2").value);
+        let operator = document.querySelector("#operator").value;
+        let hasil;
+
+        switch (operator) {
+          case "+":
+            hasil = nilai1 + nilai2;
+            break;
+          case "-":
+            hasil = nilai1 - nilai2;
+            break;
+          case "*":
+            hasil = nilai1 * nilai2;
+            break;
+          case "/":
+            hasil = nilai1 / nilai2;
+            break;
+          default:
+            alert("Opeator Tidak Valid");
+            break;
+        }
+        console.log(hasil);
+        output(hasil);
+      }
+
+      // parseInt untuk penjumlahan bilangan bulat, parseFloat untuk decimal
+      //   let nilai1, nilai2;
+
+      function deklarasi() {
+        nilai1 = parseFloat(document.querySelector("#nilai1").value) || 0;
+        nilai2 = parseFloat(document.querySelector("#nilai2").value) || 0;
+      }
+
+      function output(value) {
+        let hasil = document.querySelector("#hasil");
+        hasil.innerHTML = "Hasil: " + value;
+      }
+
+      //   function hitung() {
+      //     deklarasi();
+      //     let hitung = nilai1 + nilai2;
+      //     console.log(hitung);
+      //     output(hitung);
+      //   }
+
+      function kurang() {
+        deklarasi();
+        let hitung = nilai1 - nilai2;
+        console.log(hitung);
+        output(hitung);
+      }
+
+      function kali() {
+        deklarasi();
+        let hitung = nilai1 * nilai2;
+        console.log(hitung);
+        output(hitung);
+      }
+
+      function bagi() {
+        deklarasi();
+        let hitung = nilai1 / nilai2;
+        console.log(hitung);
+        output(hitung);
+      }
+    </script>
+  </body>
+</html>

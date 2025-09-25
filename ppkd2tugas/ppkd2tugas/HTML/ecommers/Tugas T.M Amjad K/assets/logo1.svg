@@ -1,0 +1,6 @@
+<svg width="300" height="100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="100" fill="#2980b9" rx="15" ry="15"></rect>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Segoe UI, Tahoma, Geneva, Verdana, sans-serif" font-size="28" fill="white" font-weight="bold">
+    Jual Beli <tspan fill="#f39c12">Wapak</tspan>
+  </text>
+</svg>

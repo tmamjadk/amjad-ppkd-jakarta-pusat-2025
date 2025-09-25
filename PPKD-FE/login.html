@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mt-4 justify-content-center">
+                <div class="card shadow-lg">
+                    <div class="card-header text-center">
+                        <h3>Login</h3>
+                    </div>
+                    <form action="" id="loginForm">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="email" id="email" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                                <input type="password" name="password" id="password" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <button class="btn btn-primary btn-sm" type="submit">
+                                    <i class="bi bi-floppy-fill"></i>
+                                    Simpan
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+    <script>
+        const endpoint = "http://127.0.0.1:8000/api/login/";
+
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'post',
+                    headers: {
+                        'Accept' : 'application/json',
+                        'Content-Type' : 'application/json'
+                    },
+                    body: JSON.stringify({email, password})
+                });
+                
+                // jika status 422 , validasi gagal
+                if (response.status == 422) {
+                    const errorData = await response.json();
+                    let messageError = [];
+                    for (const index in errorData.errors) {
+                        messageError.push(errorData.errors[index][0]);                        
+                    }
+                    Swal.fire ({
+                        icon:'warning',
+                        title:'Validasi gagal',
+                        text:messageError.join("<br>")
+                    });
+                    return;
+                }
+                // login  salah
+
+                if(res.ok) {
+                    const
+                }
+            
+            } catch (error) {
+
+            }
+        });
+
+        function resetForm() {
+            document.getElementById('name').value = "";
+            document.getElementById('email').value = "";
+            document.getElementById('password').value = "";
+        }
+        async function getUser(params) {
+            // fetch(), axios();
+            try {
+                const response = await fetch(endpoint);
+                const datas = await response.json();
+
+                let tbody = document.querySelector('#userTable');
+                tbody.innerHTML = "";
+
+                //untuk lopping
+                datas.data.forEach(function (user, index) {
+                    let row = `<tr>
+                                <td>${index + 1}</td>
+                                <td>${user.name}</td>
+                                <td>${user.email}</td>
+                                <td>
+                                    <button class="btn btn-success btn-sm" onclick="openEditModal(${user.id})">Edit</button>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteUser(${user.id})">Delete</button>
+                                    </td>
+                            </tr>`;
+                    tbody.innerHTML += row;
+                }); // sama seperti yang dibawah asumsinya
+                // forEach($datas as $index => $data)
+            } catch (error) {
+                alert('Fetch Failed');
+                console.log('error fetch data', error);
+            }
+        };
+
+        // click
+        document.getElementById('save').addEventListener('click', async function () {
+            try {
+
+                // ini payload
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password
+                    })
+                });
+                const hasil = response.json();
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: hasil.message,
+                        timer: 2000,
+                        showConfirmButton: false,
+                    });
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
+                    modal.hide();
+                    resetForm();
+                    getUser();
+
+                }
+            } catch (error) {
+                console.log("error", error);
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!!',
+                    text: 'Terjadi kesalahan',
+                });
+            }
+        })
+
+        async function openEditModal(id) {
+            try {
+                const response = await fetch(`${endpoint}${id}`);
+                const edit = await response.json();
+
+                document.getElementById('id_user').value = edit.data.id;
+                document.getElementById('edit_name').value = edit.data.name;
+                document.getElementById('edit_email').value = edit.data.email;
+                document.getElementById('edit_password').value = "";
+                new bootstrap.Modal(document.getElementById('editModal')).show();
+            } catch (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: error.message,
+                });
+            }
+        }
+
+        document.getElementById('update').addEventListener('click', async function () {
+            try {
+
+                // ini payload
+                const id = document.getElementById('id_user').value;
+                const name = document.getElementById('edit_name').value;
+                const email = document.getElementById('edit_email').value;
+                const password = document.getElementById('edit_password').value;
+
+                const response = await fetch(`${endpoint}${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password
+                    })
+                });
+                const hasil = response.json();
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: hasil.message,
+                        timer: 2000,
+                        showConfirmButton: false,
+                    });
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+                    modal.hide();
+                    getUser();
+
+                }
+            } catch (error) {
+                console.log("error", error);
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!!',
+                    text: 'Terjadi kesalahan',
+                });
+            }
+        })
+
+        async function deleteUser(id) {
+            confirm = await Swal.fire({
+                title: 'Yakin akan menghapus data ini?',
+                text: 'Data yang sudah dihapus tidak bisa di kembalikan',
+                error: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            });
+
+            if (!confirm.isConfirmed) return;
+
+            try {
+                const response = await fetch(`${endpoint}${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const hasil = await response.json();
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Terhapus!',
+                        text: hasil.message
+                    });
+                    getUser();
+                }
+            } catch (error) {
+                console.log('error', error);
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Opssss...!',
+                    text: error.message
+                });
+            }
+        }
+
+        getUser();
+    </script>
+</body>
+
+</html>

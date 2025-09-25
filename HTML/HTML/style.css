@@ -1,0 +1,117 @@
+/* Gaya Umum Halaman */
+body {
+  font-family: inter, sans-serif;
+  line-height: 1.5;
+  background: #fafafa;
+  color: #000000;
+  text-align: center;
+}
+
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.article-card {
+  width: 80%;
+  max-width: 900px;
+  margin: 4rem auto;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 3rem 4rem;
+  min-height: 500px; /* contoh saja */
+}
+
+.garis-bawah {
+  text-decoration: underline;
+}
+
+:root {
+  --clr-primary: #b30b2f;
+  --shadow: 0 0 8px #ffffff;
+}
+
+nav {
+  display: flex;
+  justify-content: left;
+  gap: 15px;
+  background-color: #ec0e0e;
+  padding: 12px;
+}
+
+nav a {
+  color: #000000;
+  text-decoration: none;
+}
+
+img {
+  border-radius: 0%;
+  
+}
+
+header {
+  background: var(--clr-primary);
+  color: #fff;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* judul di tengah */
+  position: relative; /* untuk menampung link kanan */
+}
+
+main {
+  max-width: 960px;
+  margin: 40px auto;
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Judul Besar (Bagian) */
+h2 {
+  color: #3e0bf6;
+  font-size: 1.8rem;
+  margin-top: 40px;
+  border-left: 5px solid #3112dd;
+  padding-left: 12px;
+}
+
+/* Subjudul */
+h3 {
+  color: #0400ff9f;
+  font-size: 2rem;
+  margin-top: 20px;
+  border: 1px solid black;
+}
+
+table ul {
+  border: 1px solid rgb(221, 224, 9);
+}
+
+/* Sub-subjudul */
+h4 {
+  color: #3b75d1;
+  font-size: 1.1rem;
+  margin-left: 40px;
+  margin-top: 20px;
+  margin-right: 20px;
+}
+
+.box {
+  display: flex;
+  justify-content: center;
+}
+
+.box .tabel {
+  margin: 0 0.2rem;
+  width: 100%;
+
+}
+
+.pixelimg {
+  width: 100%;
+}

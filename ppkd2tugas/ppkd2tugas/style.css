@@ -1,0 +1,23 @@
+body {
+  background-color: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.container {
+  gap: 20px;
+}
+
+.row {
+  gap: 10px;
+  justify-content: center;
+}
+
+.row img {
+  width: 100%;
+  max-width: 230px;
+}

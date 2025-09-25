@@ -1,0 +1,40 @@
+body {
+  font-family: inter, sans-serif;
+  line-height: 1.5;
+  background: #fafafa;
+  color: #000000;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: left;
+  gap: 15px;
+  background-color: #0eec58;
+  padding: 12px;
+}
+
+nav a {
+  color: #000000;
+  text-decoration: none;
+}
+
+main {
+  max-width: 960px;
+  margin: 40px auto;
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.box {
+  display: flex;
+  justify-content: center;
+}
+
+.box .tabel {
+  margin: 0 0.2rem;
+  width: 100%;
+
+}

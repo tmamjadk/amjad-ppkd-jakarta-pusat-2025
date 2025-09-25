@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- <p id="write"></p> -->
+    <form action="" method="post" onsubmit="return false">
+        <input type="text" id="nama" />
+        <button type="submit" onclick="namas()">Tes</button>
+    </form>
+    <script>
+        function namas() {
+            let nama = document.querySelector("#nama").value;
+
+            // let nama = "nilai 1";
+            // nama = "nilai 2";
+
+            // alert(nama);
+            console.log(nama);
+        }
+        // // harus dikasih console. log() untuk terbaca di browser
+        // // tanpa string/tanda kutip jadi penjumlahan, sedangkan kalo pakai string jadi text
+        // console.log(5+5); alert(5+"5")
+        // // untuk menulis di halaman web, bisa pakai document.write (versi lama; tidak disarankan). atau pakai var write = "" | var dan let: isinya bisa diubah ; const: isi tidak bisa diubah
+        // // document.write("test")
+        // let write = document.getElementById("write"); write.innerHTML = "Hello"
+    </script>
+</body>
+
+</html>
